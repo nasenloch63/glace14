@@ -23,21 +23,24 @@ export function Navigation({ variant = "dark" }: NavigationProps) {
   const pathname = usePathname()
   const isHome = pathname === "/"
   const { t, language } = useLanguage()
-  const [pastHero, setPastHero] = useState(!isHome)
   const [scrolled, setScrolled] = useState(false)
+  const [hidden, setHidden] = useState(false)
   const [open, setOpen] = useState(false)
+  const lastScrollYRef = useRef(0)
   const headerRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const handleScroll = () => {
-      const y = window.scrollY
-      setScrolled(y > 24)
-      if (!isHome) {
-        setPastHero(true)
-      } else {
-        const heroThreshold = Math.max(window.innerHeight - 92, 460)
-        setPastHero(y >= heroThreshold)
+      const currentY = window.scrollY
+      setScrolled(currentY > 50)
+      if (!open) {
+        if (currentY > lastScrollYRef.current + 4 && currentY > 200) {
+          setHidden(true)
+        } else if (currentY < lastScrollYRef.current - 2 || currentY <= 200) {
+          setHidden(false)
+        }
       }
+      lastScrollYRef.current = currentY
     }
     handleScroll()
     window.addEventListener("scroll", handleScroll, { passive: true })
@@ -46,7 +49,7 @@ export function Navigation({ variant = "dark" }: NavigationProps) {
       window.removeEventListener("scroll", handleScroll)
       window.removeEventListener("resize", handleScroll)
     }
-  }, [isHome])
+  }, [isHome, open])
 
   useEffect(() => {
     if (!open) return
@@ -64,21 +67,25 @@ export function Navigation({ variant = "dark" }: NavigationProps) {
     }
   }, [open])
 
-  // Seamless full-width frosted glass bar — NEVER snaps between square and pill.
-  // Smoothly cross-fades from dark translucent glass over the Hero to alabaster light glass once past the Hero.
-  const overDarkHero = isHome && variant === "light" && !pastHero
+  // Original Glace14 Glassmorphism Navbar:
+  // Transparent over Hero at top, frosted glass when scrolled, and smoothly retracts on scroll-down / reveals on scroll-up.
+  const overDarkHero = isHome && variant === "light" && !scrolled
 
   return (
-    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50">
+    <header
+      ref={headerRef}
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        hidden && !open ? "-translate-y-full" : "translate-y-0"
+      )}
+    >
       <nav
         aria-label={language === "fr" ? "Navigation principale" : "Main navigation"}
         className={cn(
-          "w-full border-b backdrop-blur-2xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          "w-full transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
           overDarkHero
-            ? scrolled
-              ? "border-white/[0.14] bg-black/48 shadow-[0_12px_36px_-18px_rgba(0,0,0,0.5)]"
-              : "border-white/[0.1] bg-black/22"
-            : "border-black/[0.08] bg-[#fafaf9]/84 shadow-[0_10px_32px_-22px_rgba(11,11,11,0.16)]"
+            ? "border-b border-transparent bg-transparent"
+            : "border-b border-white/40 bg-white/72 shadow-[0_8px_32px_-16px_rgba(11,11,11,0.14)] backdrop-blur-xl backdrop-saturate-150"
         )}
       >
         <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-6 lg:h-[70px] lg:px-12">

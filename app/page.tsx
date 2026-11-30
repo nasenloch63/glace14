@@ -22,9 +22,9 @@ export default function Home() {
         Studio Glace14 — {t("home.hero.subtitle")}
       </h1>
 
-      {/* Hero Section — Pure Minimalist Stage with Luminous Cool-Blue Studio Photography */}
-      <section className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden bg-[#162238]">
-        {/* Sharpened 2400x1600 Studio Photograph matching the exact cool blue studio tone below */}
+      {/* Hero Section — Pure Minimalist Stage with Color-Faithful HD Studio Photography */}
+      <section className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden bg-black">
+        {/* Sharpened 2560x1706 original studio photograph (100% faithful natural studio colors) */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
           <div className="studio-hero-image-settle relative h-full w-full">
             <Image
@@ -37,23 +37,33 @@ export default function Home() {
               className="object-cover object-center"
             />
           </div>
-          {/* Luminous cool-blue architectural tint + gentle center readability scrim (never muddy grey) */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#1a3a8a]/38 via-[#1d4199]/14 to-[#16306e]/42" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(20,44,110,0.34)_0%,rgba(20,44,110,0.08)_60%,transparent_100%)]" />
+          {/* Clean, neutral subtle scrim matching original glace14.com readability without artificial blue tint */}
+          <div className="absolute inset-0 bg-black/30" />
         </div>
 
         {/* Centerpiece */}
         <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center justify-center px-6 pt-24 pb-16 text-center md:px-12">
           <div className="studio-hero-enter mb-6 flex justify-center sm:mb-8">
-            <Image
-              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/7942371f-2f0a-47b2-b028-981e7ef74872-KlAURp0Tz985M9aGv4Bp6VaRgZKHTb.png"
-              alt="Studio Glace14"
-              width={900}
-              height={300}
-              priority
-              sizes="(max-width: 640px) 82vw, (max-width: 1024px) 58vw, 680px"
-              className="h-36 w-auto select-none object-contain invert drop-shadow-[0_18px_42px_rgba(0,0,0,0.45)] sm:h-48 md:h-60 lg:h-72"
-            />
+            <div className="group relative inline-flex cursor-pointer items-center justify-center">
+              {/* Ambient dual glow layers that intensify smoothly on hover */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-6 rounded-3xl bg-white/10 opacity-40 blur-2xl transition-opacity duration-700 group-hover:opacity-75 sm:-inset-8 md:-inset-12"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-4 rounded-2xl bg-white/15 opacity-30 blur-xl transition-opacity duration-700 group-hover:opacity-65 sm:-inset-6 md:-inset-10"
+              />
+              <Image
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/7942371f-2f0a-47b2-b028-981e7ef74872-KlAURp0Tz985M9aGv4Bp6VaRgZKHTb.png"
+                alt="Studio Glace14"
+                width={900}
+                height={300}
+                priority
+                sizes="(max-width: 640px) 82vw, (max-width: 1024px) 58vw, 680px"
+                className="relative h-36 w-auto select-none object-contain brightness-110 contrast-110 invert drop-shadow-[0_0_30px_rgba(255,255,255,0.32)] transition-all duration-700 ease-out group-hover:scale-105 group-hover:drop-shadow-[0_0_46px_rgba(255,255,255,0.62)] sm:h-48 md:h-60 lg:h-72"
+              />
+            </div>
           </div>
 
           <p className="studio-hero-enter-2 mx-auto max-w-2xl text-pretty text-body-lg font-light text-white/92 drop-shadow-[0_2px_12px_rgba(0,0,0,0.38)]">
