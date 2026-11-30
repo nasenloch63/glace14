@@ -1,101 +1,55 @@
 "use client"
 
-import React from "react"
-
-import { useRef, useState, type ReactNode, type MouseEvent } from "react"
+import React, { type ReactNode } from "react"
+import Link from "next/link"
 import { cn } from "@/lib/utils"
 
 interface AnimatedButtonProps {
   children: ReactNode
   href?: string
   onClick?: () => void
-  variant?: "primary" | "outline" | "ghost"
+  variant?: "primary" | "light" | "glass" | "outline" | "ghost"
   size?: "default" | "small" | "large"
   className?: string
   disabled?: boolean
   type?: "button" | "submit" | "reset"
+  external?: boolean
 }
 
 export function AnimatedButton({
   children,
   href,
   onClick,
-  variant = "outline",
+  variant = "primary",
   size = "default",
   className,
   disabled = false,
   type = "button",
+  external = false,
 }: AnimatedButtonProps) {
-  const buttonRef = useRef<HTMLButtonElement | HTMLAnchorElement>(null)
-  const [ripples, setRipples] = useState<{ id: number; x: number; y: number }[]>([])
-  const [isPressed, setIsPressed] = useState(false)
-
-  const handleClick = (e: MouseEvent<HTMLButtonElement | HTMLAnchorElement>) => {
-    if (disabled) return
-
-    const button = buttonRef.current
-    if (!button) return
-
-    const rect = button.getBoundingClientRect()
-    const x = e.clientX - rect.left
-    const y = e.clientY - rect.top
-    const id = Date.now()
-
-    setRipples((prev) => [...prev, { id, x, y }])
-
-    // Remove ripple after animation
-    setTimeout(() => {
-      setRipples((prev) => prev.filter((ripple) => ripple.id !== id))
-    }, 600)
-
-    onClick?.()
-  }
-
-  const handleMouseDown = () => {
-    if (!disabled) setIsPressed(true)
-  }
-
-  const handleMouseUp = () => {
-    setIsPressed(false)
-  }
-
-  const handleMouseLeave = () => {
-    setIsPressed(false)
-  }
-
   const baseStyles = cn(
-    "relative overflow-hidden inline-flex items-center justify-center font-light tracking-wide",
-    "transition-all duration-300 ease-out",
-    "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-    isPressed && "scale-[0.98]",
-    disabled && "opacity-50 cursor-not-allowed"
+    "group inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-medium tracking-tight",
+    "transition-[transform,background-color,border-color,color,box-shadow,filter] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
+    "active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground",
+    disabled && "pointer-events-none opacity-50"
   )
 
   const variantStyles = {
-    primary: cn(
-      "bg-foreground text-background",
-      "hover:bg-foreground/90",
-      "active:bg-foreground/80"
-    ),
-    outline: cn(
-      "border border-foreground bg-transparent text-foreground",
-      "hover:bg-foreground hover:text-background",
-      "active:bg-foreground/90"
-    ),
-    ghost: cn(
-      "bg-transparent text-foreground",
-      "hover:bg-foreground/5",
-      "active:bg-foreground/10"
-    ),
+    primary: "glossy-pill-dark text-[#fafaf9]",
+    light: "glossy-pill-light text-[#0b0b0b]",
+    glass:
+      "studio-glass-dark text-white hover:bg-black/65 hover:border-white/30",
+    outline:
+      "studio-glass text-[#0b0b0b] hover:border-black/25 hover:bg-white/95",
+    ghost:
+      "border border-black/10 bg-transparent text-[#0b0b0b] hover:bg-black/[0.04] hover:border-black/20",
   }
 
   const sizeStyles = {
-    small: "px-4 py-2 text-xs",
-    default: "px-8 py-3 text-sm",
-    large: "px-10 py-4 text-base",
+    small: "min-h-9 px-4 py-2 text-xs",
+    default: "min-h-11 px-6 py-2.5 text-sm",
+    large: "min-h-12 px-7 py-3 text-sm sm:text-[15px]",
   }
-
-  const rippleColor = variant === "primary" ? "bg-background/30" : "bg-foreground/20"
 
   const combinedClassName = cn(
     baseStyles,
@@ -104,58 +58,37 @@ export function AnimatedButton({
     className
   )
 
-  const content = (
-    <>
-      {/* Ripple effects */}
-      {ripples.map((ripple) => (
-        <span
-          key={ripple.id}
-          className={cn(
-            "absolute rounded-full pointer-events-none animate-ripple",
-            rippleColor
-          )}
-          style={{
-            left: ripple.x,
-            top: ripple.y,
-            transform: "translate(-50%, -50%)",
-          }}
-        />
-      ))}
-      {/* Button content with subtle hover shift */}
-      <span className="relative z-10 inline-flex items-center gap-2 transition-transform duration-300 ease-out group-hover:translate-x-0.5">
-        {children}
-      </span>
-    </>
-  )
-
   if (href) {
+    const isExternal = external || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")
+    if (isExternal) {
+      return (
+        <a
+          href={href}
+          target={href.startsWith("http") ? "_blank" : undefined}
+          rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+          onClick={onClick}
+          className={combinedClassName}
+        >
+          {children}
+        </a>
+      )
+    }
+
     return (
-      <a
-        ref={buttonRef as React.RefObject<HTMLAnchorElement>}
-        href={href}
-        className={cn(combinedClassName, "group")}
-        onClick={handleClick}
-        onMouseDown={handleMouseDown}
-        onMouseUp={handleMouseUp}
-        onMouseLeave={handleMouseLeave}
-      >
-        {content}
-      </a>
+      <Link href={href} onClick={onClick} className={combinedClassName}>
+        {children}
+      </Link>
     )
   }
 
   return (
     <button
-      ref={buttonRef as React.RefObject<HTMLButtonElement>}
       type={type}
-      className={cn(combinedClassName, "group")}
-      onClick={handleClick}
-      onMouseDown={handleMouseDown}
-      onMouseUp={handleMouseUp}
-      onMouseLeave={handleMouseLeave}
+      onClick={onClick}
       disabled={disabled}
+      className={combinedClassName}
     >
-      {content}
+      {children}
     </button>
   )
 }

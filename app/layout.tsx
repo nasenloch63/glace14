@@ -1,8 +1,17 @@
 import React from "react"
 import type { Metadata, Viewport } from 'next'
+import { Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { LanguageProvider } from '@/contexts/language-context'
+import { DissolveToastHost } from '@/components/dissolve-toast'
 import './globals.css'
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-geist-mono',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   title: {
@@ -10,10 +19,8 @@ export const metadata: Metadata = {
     template: '%s | Studio Glace14',
   },
   description: 'Studio professionnel de production photo, vidéo et audio au coeur de Paris. Location de studio avec cyclorama, éclairage professionnel et équipements haut de gamme. Réservez en ligne.',
-  generator: 'v0.app',
   metadataBase: new URL('https://glace14.com'),
-  
-  // Alternate languages for SEO
+
   alternates: {
     canonical: '/',
     languages: {
@@ -21,8 +28,7 @@ export const metadata: Metadata = {
       'en-US': '/?lang=en',
     },
   },
-  
-  // Open Graph / Social Media Sharing
+
   openGraph: {
     title: 'Studio Glace14 | Location Studio Photo & Vidéo Paris',
     description: 'Studio professionnel de 96.76m² avec cyclorama 3 faces, éclairage professionnel et équipements haut de gamme. Réservez et payez en ligne.',
@@ -41,8 +47,7 @@ export const metadata: Metadata = {
     alternateLocale: 'en_US',
     type: 'website',
   },
-  
-  // Twitter Card
+
   twitter: {
     card: 'summary_large_image',
     title: 'Studio Glace14 | Location Studio Photo & Vidéo Paris',
@@ -51,8 +56,7 @@ export const metadata: Metadata = {
     site: '@glace14studio',
     creator: '@glace14studio',
   },
-  
-  // Favicon and Icons
+
   icons: {
     icon: [
       {
@@ -76,8 +80,7 @@ export const metadata: Metadata = {
     apple: '/apple-icon.png',
     shortcut: '/favicon.png',
   },
-  
-  // SEO metadata
+
   keywords: [
     'studio photo Paris',
     'location studio photo',
@@ -115,9 +118,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
-  themeColor: '#ffffff',
+  themeColor: '#fafaf9',
 }
 
 export default function RootLayout({
@@ -126,10 +127,14 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="fr">
-      <body className="font-sans antialiased">
+    <html
+      lang="fr"
+      className={geistMono.variable}
+    >
+      <body className="font-sans antialiased bg-background text-foreground">
         <LanguageProvider>
           {children}
+          <DissolveToastHost />
           <Analytics />
         </LanguageProvider>
       </body>

@@ -1,7 +1,7 @@
 "use client"
 
 import { useLanguage } from "@/contexts/language-context"
-import { cn } from "@/lib/utils"
+import { DissolveSegmented } from "@/components/dissolve-segmented"
 
 interface LanguageSwitcherProps {
   variant?: "light" | "dark"
@@ -10,46 +10,20 @@ interface LanguageSwitcherProps {
 export function LanguageSwitcher({ variant = "dark" }: LanguageSwitcherProps) {
   const { language, setLanguage } = useLanguage()
 
+  // variant="light" means light text over a dark hero surface -> dark pill container
+  const surface = variant === "light" ? "dark" : "light"
+
   return (
-    <div className="flex items-center gap-2">
-      <button
-        onClick={() => setLanguage("fr")}
-        className={cn(
-          "text-xs tracking-wider uppercase font-light transition-all duration-300 ease-out",
-          language === "fr"
-            ? variant === "light"
-              ? "text-white font-medium"
-              : "text-foreground font-medium"
-            : variant === "light"
-              ? "text-white/50 hover:text-white/80"
-              : "text-muted-foreground hover:text-foreground"
-        )}
-      >
-        FR
-      </button>
-      <span 
-        className={cn(
-          "text-xs",
-          variant === "light" ? "text-white/50" : "text-muted-foreground"
-        )}
-      >
-        /
-      </span>
-      <button
-        onClick={() => setLanguage("en")}
-        className={cn(
-          "text-xs tracking-wider uppercase font-light transition-all duration-300 ease-out",
-          language === "en"
-            ? variant === "light"
-              ? "text-white font-medium"
-              : "text-foreground font-medium"
-            : variant === "light"
-              ? "text-white/50 hover:text-white/80"
-              : "text-muted-foreground hover:text-foreground"
-        )}
-      >
-        EN
-      </button>
-    </div>
+    <DissolveSegmented<"fr" | "en">
+      compact
+      surface={surface}
+      value={language}
+      onChange={setLanguage}
+      ariaLabel={language === "fr" ? "Choisir la langue" : "Select language"}
+      options={[
+        { value: "fr", label: "FR" },
+        { value: "en", label: "EN" },
+      ]}
+    />
   )
 }

@@ -1,7 +1,6 @@
 "use client"
 
 import React from "react"
-
 import { cn } from "@/lib/utils"
 import { useScrollAnimation } from "@/hooks/use-scroll-animation"
 
@@ -31,7 +30,7 @@ export function ScrollReveal({
   variant = "up",
   className,
   delay,
-  threshold = 0.15,
+  threshold = 0.12,
   as: Component = "div",
 }: ScrollRevealProps) {
   const [ref, isVisible] = useScrollAnimation<HTMLDivElement>({ threshold })

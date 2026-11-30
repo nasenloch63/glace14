@@ -1,12 +1,11 @@
 "use client"
 
-import React from "react"
-
 import { useState, useEffect, useRef, useCallback } from "react"
+import { ArrowUpRight, Check } from "lucide-react"
 import { Navigation } from "@/components/navigation"
 import { AnimatedButton } from "@/components/animated-button"
-import { Label } from "@/components/ui/label"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { ScrollReveal } from "@/components/scroll-reveal"
+import { SiteFooter } from "@/components/site-footer"
 import { useLanguage } from "@/contexts/language-context"
 
 declare global {
@@ -24,20 +23,36 @@ const CALENDLY_URLS: Record<string, string> = {
 }
 
 export default function BookingPage() {
-  const [sessionType, setSessionType] = useState("")
+  const [sessionType, setSessionType] = useState("photo-video-room1")
   const [calendlyReady, setCalendlyReady] = useState(false)
   const widgetRef = useRef<HTMLDivElement>(null)
   const { t } = useLanguage()
 
   const sessionTypes = [
-    { value: "photo-video-room1", label: t("session.photoVideo"), duration: t("session.duration1"), price: t("session.price1") },
-    { value: "cyclo-room1", label: t("session.cyclo"), duration: t("session.duration1"), price: t("session.price2") },
-    { value: "production-room2", label: t("session.room2"), duration: t("session.duration2"), price: t("session.price3") },
+    {
+      value: "photo-video-room1",
+      label: t("session.photoVideo"),
+      duration: t("session.duration1"),
+      price: t("session.price1"),
+    },
+    {
+      value: "cyclo-room1",
+      label: t("session.cyclo"),
+      duration: t("session.duration1"),
+      price: t("session.price2"),
+    },
+    {
+      value: "production-room2",
+      label: t("session.room2"),
+      duration: t("session.duration2"),
+      price: t("session.price3"),
+    },
   ]
 
-  // Load Calendly script once on mount
   useEffect(() => {
-    const existingScript = document.querySelector('script[src="https://assets.calendly.com/assets/external/widget.js"]')
+    const existingScript = document.querySelector(
+      'script[src="https://assets.calendly.com/assets/external/widget.js"]'
+    )
     if (existingScript) {
       if (window.Calendly) setCalendlyReady(true)
       else existingScript.addEventListener("load", () => setCalendlyReady(true))
@@ -51,12 +66,9 @@ export default function BookingPage() {
     document.head.appendChild(script)
   }, [])
 
-  // Initialize Calendly widget when session type changes and script is ready
   const initWidget = useCallback(() => {
     const url = CALENDLY_URLS[sessionType]
     if (!url || !calendlyReady || !widgetRef.current || !window.Calendly) return
-
-    // Clear any previous widget content
     widgetRef.current.innerHTML = ""
     window.Calendly.initInlineWidget({
       url,
@@ -69,170 +81,159 @@ export default function BookingPage() {
   }, [initWidget])
 
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen overflow-x-clip bg-background text-foreground">
       <Navigation variant="dark" />
 
-      {/* Hero Section */}
-      <section className="pt-32 pb-12 md:pt-40 md:pb-16 px-6 md:px-12">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="heading-lg font-heading mb-6 text-balance">
+      {/* Header */}
+      <section className="px-6 pt-32 pb-12 md:px-12 md:pt-40 md:pb-16">
+        <div className="mx-auto max-w-4xl text-center">
+          <h1 className="studio-hero-enter heading-lg font-heading text-balance">
             {t("booking.pageTitle")}
           </h1>
-          <p className="text-muted-foreground text-body-lg font-body leading-relaxed max-w-2xl mx-auto">
+          <p className="studio-hero-enter-2 mx-auto mt-5 max-w-2xl text-pretty text-body-lg text-muted-foreground">
             {t("booking.pageSubtitle")}
           </p>
         </div>
       </section>
 
-      {/* Booking Form */}
-      <section className="px-6 md:px-12 pb-16 md:pb-24">
-        <div className="max-w-4xl mx-auto">
-          <div className="space-y-8 md:space-y-10">
-            {/* Session Type Selection */}
-            <div className="space-y-4 animate-fade-in-up">
-              <div className="flex items-center justify-between">
-                <Label htmlFor="session-type" className="text-body-base font-body">
-                  <strong className="font-emphasis">1.</strong> {t("booking.step1")}
-                </Label>
-                <span className="text-body-xs text-muted-foreground font-body">{t("booking.required")}</span>
-              </div>
-              <Select value={sessionType} onValueChange={setSessionType}>
-                <SelectTrigger id="session-type" className="w-full h-12 font-body">
-                  <SelectValue placeholder={t("booking.selectType")} />
-                </SelectTrigger>
-                <SelectContent>
-                  {sessionTypes.map((type) => (
-                    <SelectItem key={type.value} value={type.value} className="font-body">
-                      <div className="flex flex-col items-start py-1">
-                        <span className="font-body-medium">{type.label}</span>
-                        <span className="text-xs text-muted-foreground font-body">
-                          {type.duration} • {type.price}
-                        </span>
-                      </div>
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+      {/* Tactile Session Selector + Calendly */}
+      <section className="px-6 pb-20 md:px-12 md:pb-28">
+        <div className="mx-auto max-w-4xl space-y-8">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <p className="text-body-base font-medium text-foreground">
+                <span className="mr-2 font-mono text-xs text-muted-foreground">01</span>
+                {t("booking.step1")}
+              </p>
+              <span className="text-body-xs text-muted-foreground">
+                {t("booking.required")}
+              </span>
             </div>
 
-            {/* Calendly Widget */}
-            {sessionType && CALENDLY_URLS[sessionType] && (
-              <div className="animate-fade-in-up opacity-0 stagger-3 space-y-4 border-t border-border pt-8">
-                <Label className="text-body-base font-body">
-                  <strong className="font-emphasis">2.</strong> {t("booking.step2")}
-                </Label>
-                <div className="bg-secondary/30 border border-border rounded-lg p-6">
-                  <div 
-                    ref={widgetRef}
-                    style={{ minWidth: "320px", height: "700px" }}
-                  />
-                </div>
-                <p className="text-body-xs text-muted-foreground font-body">
-                  {t("booking.calendlyDesc")}
-                </p>
-              </div>
-            )}
-
-            {/* Contact Information */}
-            {sessionType && (
-              <div className="p-4 bg-secondary/50 border border-border rounded-lg animate-fade-in-up opacity-0 stagger-3">
-                <p className="text-body-sm text-muted-foreground font-body">
-                  <strong className="font-emphasis">{t("booking.nextStep")}</strong> {t("booking.confirmationMsg")}
-                </p>
-              </div>
-            )}
+            <div className="grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label={t("booking.step1")}>
+              {sessionTypes.map((type) => {
+                const selected = sessionType === type.value
+                return (
+                  <button
+                    key={type.value}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    onClick={() => setSessionType(type.value)}
+                    className={`studio-card relative flex cursor-pointer flex-col justify-between rounded-2xl border p-5 text-left transition-[border-color,background-color,box-shadow,transform] duration-200 active:scale-[0.98] ${
+                      selected
+                        ? "border-[#0b0b0b] bg-[#0b0b0b] text-[#fafaf9] shadow-lg shadow-black/15"
+                        : "studio-glass text-foreground hover:border-black/25"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="font-heading text-sm font-semibold leading-snug">
+                        {type.label}
+                      </span>
+                      <span
+                        className={`inline-flex size-5 shrink-0 items-center justify-center rounded-full border ${
+                          selected
+                            ? "border-white/30 bg-white text-[#0b0b0b]"
+                            : "border-black/15"
+                        }`}
+                      >
+                        {selected && <Check className="size-3 stroke-[2.5]" aria-hidden="true" />}
+                      </span>
+                    </div>
+                    <div className="mt-5 flex items-baseline justify-between gap-2 pt-3 border-t border-current/10">
+                      <span className="font-mono text-xs tabular-nums opacity-75">
+                        {type.duration}
+                      </span>
+                      <span className="font-mono text-xs font-medium tabular-nums">
+                        {type.price}
+                      </span>
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
           </div>
+
+          {/* Calendly Embed */}
+          {sessionType && CALENDLY_URLS[sessionType] && (
+            <div className="space-y-4 border-t border-border pt-8">
+              <p className="text-body-base font-medium text-foreground">
+                <span className="mr-2 font-mono text-xs text-muted-foreground">02</span>
+                {t("booking.step2")}
+              </p>
+              <div className="studio-glass overflow-hidden rounded-3xl bg-white/90 p-3 sm:p-6">
+                <div
+                  ref={widgetRef}
+                  style={{ minWidth: "300px", height: "700px" }}
+                />
+              </div>
+              <p className="text-body-xs text-muted-foreground">
+                {t("booking.calendlyDesc")}
+              </p>
+              <div className="studio-glass rounded-2xl p-4">
+                <p className="text-body-sm text-muted-foreground">
+                  <strong className="font-medium text-foreground">
+                    {t("booking.nextStep")}
+                  </strong>{" "}
+                  {t("booking.confirmationMsg")}
+                </p>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Additional Information */}
-      <section className="px-6 md:px-12 py-16 md:py-24 bg-secondary border-t border-border">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="heading-md font-heading mb-8 text-center">{t("expect.title")}</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center space-y-3">
-              <div className="w-12 h-12 bg-foreground text-background rounded-full flex items-center justify-center mx-auto mb-4 font-emphasis">
-                1
+      {/* What to Expect */}
+      <section className="border-t border-border bg-[#f3f1ee]/60 px-6 py-20 md:px-12 md:py-24">
+        <div className="mx-auto max-w-4xl">
+          <ScrollReveal>
+            <h2 className="heading-md font-heading text-center text-foreground">
+              {t("expect.title")}
+            </h2>
+          </ScrollReveal>
+          <ScrollReveal variant="stagger" className="mt-10 grid gap-5 md:grid-cols-3">
+            {[
+              { n: "01", title: t("expect.step1Title"), desc: t("expect.step1Desc") },
+              { n: "02", title: t("expect.step2Title"), desc: t("expect.step2Desc") },
+              { n: "03", title: t("expect.step3Title"), desc: t("expect.step3Desc") },
+            ].map((step) => (
+              <div key={step.n} className="studio-glass rounded-2xl p-6">
+                <span className="font-mono text-xs font-medium text-muted-foreground">
+                  {step.n}
+                </span>
+                <h3 className="mt-3 font-heading text-lg font-semibold text-foreground">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-body-xs text-muted-foreground">
+                  {step.desc}
+                </p>
               </div>
-              <h3 className="heading-sm font-heading">{t("expect.step1Title")}</h3>
-              <p className="text-body-sm font-body text-muted-foreground">
-                {t("expect.step1Desc")}
-              </p>
-            </div>
-            <div className="text-center space-y-3">
-              <div className="w-12 h-12 bg-foreground text-background rounded-full flex items-center justify-center mx-auto mb-4 font-emphasis">
-                2
-              </div>
-              <h3 className="heading-sm font-heading">{t("expect.step2Title")}</h3>
-              <p className="text-body-sm font-body text-muted-foreground">
-                {t("expect.step2Desc")}
-              </p>
-            </div>
-            <div className="text-center space-y-3">
-              <div className="w-12 h-12 bg-foreground text-background rounded-full flex items-center justify-center mx-auto mb-4 font-emphasis">
-                3
-              </div>
-              <h3 className="heading-sm font-heading">{t("expect.step3Title")}</h3>
-              <p className="text-body-sm font-body text-muted-foreground">
-                {t("expect.step3Desc")}
-              </p>
-            </div>
-          </div>
+            ))}
+          </ScrollReveal>
         </div>
       </section>
 
-      {/* Contact Alternative */}
-      <section className="px-6 md:px-12 py-16 md:py-24">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="heading-md font-heading mb-4">{t("help.title")}</h2>
-          <p className="text-body-base font-body text-muted-foreground mb-6 max-w-xl mx-auto">
+      {/* Help */}
+      <section className="px-6 py-20 md:px-12">
+        <ScrollReveal className="mx-auto max-w-3xl text-center">
+          <h2 className="heading-md font-heading text-foreground">{t("help.title")}</h2>
+          <p className="mx-auto mt-3 max-w-xl text-body-base text-muted-foreground">
             {t("help.description")}
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <AnimatedButton href="https://instagram.com/glace14studio" variant="ghost">
-              {t("help.instagram")}
+          <div className="mt-7 flex justify-center">
+            <AnimatedButton
+              href="https://instagram.com/glace14studio"
+              variant="outline"
+              external
+            >
+              <span>{t("help.instagram")}</span>
+              <ArrowUpRight className="size-4" aria-hidden="true" />
             </AnimatedButton>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
-      {/* Footer */}
-      <footer className="py-8 px-6 md:px-12 border-t border-border">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col gap-6">
-            {/* Main Footer Navigation */}
-            <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-              <p className="text-body-xs text-muted-foreground font-body">
-                {t("footer.rights")}
-              </p>
-              <nav className="flex flex-wrap justify-center gap-4 md:gap-6">
-                <a href="/" className="text-body-xs text-muted-foreground hover:text-foreground transition-colors font-body">
-                  {t("footer.home")}
-                </a>
-                <a href="/production" className="text-body-xs text-muted-foreground hover:text-foreground transition-colors font-body">
-                  {t("nav.production")}
-                </a>
-                <a href="/store" className="text-body-xs text-muted-foreground hover:text-foreground transition-colors font-body">
-                  {t("nav.store")}
-                </a>
-                <a href="https://instagram.com/glace14studio" target="_blank" rel="noopener noreferrer" className="text-body-xs text-muted-foreground hover:text-foreground transition-colors font-body">
-                  Instagram
-                </a>
-              </nav>
-            </div>
-            
-            {/* Legal Links */}
-            <div className="flex justify-center gap-4 md:gap-6 pt-4 border-t border-border/50">
-              <a href="/legal#imprint" className="text-body-xs text-muted-foreground hover:text-foreground transition-colors font-body">
-                {t("footer.imprint")}
-              </a>
-              <a href="/legal#privacy" className="text-body-xs text-muted-foreground hover:text-foreground transition-colors font-body">
-                {t("footer.privacy")}
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   )
 }
