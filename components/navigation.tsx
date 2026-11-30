@@ -12,6 +12,10 @@ const navLinks = [
   { href: "/production", key: "nav.production" },
   { href: "/store", key: "nav.store" },
   { href: "/#gallery", key: "nav.gallery" },
+]
+
+const mobileNavLinks = [
+  ...navLinks,
   { href: "/booking", key: "nav.book" },
 ]
 
@@ -132,19 +136,21 @@ export function Navigation({ variant = "dark" }: NavigationProps) {
             </span>
           </Link>
 
-          {/* Right Controls */}
-          <div className="flex items-center gap-2.5">
+          {/* Right Controls — symmetrical & understated */}
+          <div className="flex items-center gap-5 lg:gap-7">
             <LanguageSwitcher variant={overDarkHero ? "light" : "dark"} />
 
             <Link
               href="/booking"
               className={cn(
-                "hidden min-h-9 items-center gap-1.5 px-4 text-xs font-medium lg:inline-flex",
-                overDarkHero ? "glossy-pill-light" : "glossy-pill-dark"
+                "hidden h-8 items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-medium tracking-wide transition-all duration-300 lg:inline-flex",
+                overDarkHero
+                  ? "border-white/25 bg-white/[0.06] text-white/90 hover:border-white/45 hover:bg-white/[0.14] hover:text-white"
+                  : "border-black/[0.12] bg-black/[0.03] text-[#0b0b0b]/85 hover:border-black/25 hover:bg-black/[0.07] hover:text-[#0b0b0b]"
               )}
             >
               <span>{t("nav.book")}</span>
-              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              <ArrowUpRight className="size-3.5 opacity-75" aria-hidden="true" />
             </Link>
 
             <button
@@ -199,7 +205,7 @@ export function Navigation({ variant = "dark" }: NavigationProps) {
           <div className="studio-glass min-h-0 overflow-hidden rounded-3xl bg-white/[0.97] shadow-2xl shadow-black/15">
             <div className="p-3">
               <ul className="flex flex-col gap-1">
-                {navLinks.map((link) => (
+                {mobileNavLinks.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
