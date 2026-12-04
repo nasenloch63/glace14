@@ -1,26 +1,9 @@
-<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <style>
-    @media (prefers-color-scheme: light) {
-      .background { fill: black; }
-      .foreground { fill: white; }
-    }
-    @media (prefers-color-scheme: dark) {
-      .background { fill: white; }
-      .foreground { fill: black; }
-    }
-  </style>
-  <g clip-path="url(#clip0_7960_43945)">
-    <rect class="background" width="180" height="180" rx="37" />
-    <g style="transform: scale(95%); transform-origin: center">
-      <path class="foreground"
-        d="M101.141 53H136.632C151.023 53 162.689 64.6662 162.689 79.0573V112.904H148.112V79.0573C148.112 78.7105 148.098 78.3662 148.072 78.0251L112.581 112.898C112.701 112.902 112.821 112.904 112.941 112.904H148.112V126.672H112.941C98.5504 126.672 86.5638 114.891 86.5638 100.5V66.7434H101.141V100.5C101.141 101.15 101.191 101.792 101.289 102.422L137.56 66.7816C137.255 66.7563 136.945 66.7434 136.632 66.7434H101.141V53Z" />
-      <path class="foreground"
-        d="M65.2926 124.136L14 66.7372H34.6355L64.7495 100.436V66.7372H80.1365V118.47C80.1365 126.278 70.4953 129.958 65.2926 124.136Z" />
-    </g>
-  </g>
-  <defs>
-    <clipPath id="clip0_7960_43945">
-      <rect width="180" height="180" fill="white" />
-    </clipPath>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" fill="none">
+  <rect x="4" y="4" width="172" height="172" rx="38" fill="#0A0A0A" stroke="#303030" stroke-width="4"/>
+  <!-- G -->
+  <path d="M77 70C73.5 58 63 51 49.5 51C30 51 17 65.5 17 90C17 114.5 30 129 50 129C66 129 77.5 119 79.5 103.5V86H49V98H65.5C64.2 109.5 58 116.5 49.5 116.5C37.5 116.5 31 106.5 31 90C31 73.5 37.5 63.5 49.5 63.5C57.5 63.5 62.8 67.8 64.8 74.5L77 70Z" fill="#FFFFFF"/>
+  <!-- 1 -->
+  <path d="M106 52H95.5C93.5 61.5 88.5 66 79.5 67.5V77.5H93V128H106V52Z" fill="#FFFFFF"/>
+  <!-- 4 -->
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M153.5 52H139.5L114.5 99.5V110.5H141V128H153.5V110.5H163.5V99H153.5V52ZM141 99H126.5L141 70.5V99Z" fill="#FFFFFF"/>
 </svg>
