@@ -14,30 +14,27 @@ const geistMono = Geist_Mono({
 })
 
 const SITE_URL = "https://www.glace14.com"
+const MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=15+Avenue+du+G%C3%A9n%C3%A9ral+Leclerc,+75014+Paris,+France"
 
 export const metadata: Metadata = {
   title: {
-    default: "Studio Glace14 | Studio Photo, Vidéo & Enregistrement Musique Paris Centre",
+    default: "Studio Glace14 | Studio Photo, Vidéo & Audio Paris 14e",
     template: "%s | Studio Glace14 Paris",
   },
   description:
-    "Studio Glace14 au cœur de Paris (14e, Denfert-Rochereau) : 100 m² modulables pour la photographie (cyclorama 3 faces), la production vidéo et l'enregistrement musique, voix & podcast. Réservation en ligne.",
+    "Studio Glace14 à Paris 14e (Denfert-Rochereau) : 100 m² modulables avec cyclorama 3 faces, éclairage Arri/Nanlite et salle audio insonorisée. Dès 10€ HT/h.",
   metadataBase: new URL(SITE_URL),
   applicationName: "Studio Glace14",
 
-  alternates: {
-    canonical: "/",
-    languages: {
-      "fr-FR": "/",
-      "en-US": "/?lang=en",
-      "x-default": "/",
-    },
+  verification: {
+    google: "kUnAjlcmUHE6A9oflRtkw11NHIKgirP2uKcxf8q58nQ",
   },
 
   openGraph: {
-    title: "Studio Glace14 | Studio Photo, Vidéo & Musique au Cœur de Paris",
+    title: "Studio Glace14 | Studio Photo, Vidéo & Audio Paris 14e",
     description:
-      "Espace créatif de 100 m² à Paris 14e : plateau photo/vidéo 75 m² avec cyclorama 3 faces + studio d'enregistrement musique, mixage & podcast 25 m² traité acoustiquement.",
+      "Espace créatif de 96,76 m² à Paris 14e : plateau photo/vidéo 75 m² avec cyclorama 3 faces (dès 50€ HT/h) et salle de production insonorisée 25 m² (10€ HT/h).",
     url: SITE_URL,
     siteName: "Studio Glace14",
     images: [
@@ -45,7 +42,7 @@ export const metadata: Metadata = {
         url: "/images/studio-hero-hd.jpg",
         width: 2560,
         height: 1706,
-        alt: "Studio Glace14 Paris — Plateau photo cyclorama 3 faces et studio d'enregistrement musique",
+        alt: "Studio Glace14 Paris — Plateau photo cyclorama 3 faces et studio de production audio",
         type: "image/jpeg",
       },
       {
@@ -63,9 +60,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Studio Glace14 | Studio Photo, Vidéo & Musique Paris Centre",
+    title: "Studio Glace14 | Studio Photo, Vidéo & Audio Paris 14e",
     description:
-      "100 m² à Paris 14e : studio photo avec cyclorama 3 faces, éclairage pro piloté par tablette et studio d'enregistrement musique & podcast traité acoustiquement.",
+      "Studio créatif de 100 m² à Paris 14e : cyclorama 3 faces, éclairage Arri/Nanlite/Godox piloté par tablette et salle audio insonorisée. Réservation en ligne.",
     images: ["/images/studio-hero-hd.jpg"],
     site: "@glace14studio",
     creator: "@glace14studio",
@@ -151,6 +148,7 @@ const structuredData = {
       name: "Studio Glace14",
       alternateName: ["glace14", "Studio Glace 14 Paris"],
       url: SITE_URL,
+      hasMap: MAPS_URL,
       image: [
         `${SITE_URL}/images/studio-hero-hd.jpg`,
         `${SITE_URL}/og-image.png`,
@@ -158,10 +156,11 @@ const structuredData = {
       ],
       logo: `${SITE_URL}/images/logo-mark.png`,
       description:
-        "Studio Glace14 est un espace créatif professionnel de 100 m² (96,76 m²) situé au cœur de Paris (14e arrondissement, Denfert-Rochereau). Il réunit un plateau photo et vidéo de 75 m² équipé d'un cyclorama 3 faces et d'éclairages pilotés par tablette, ainsi qu'un studio d'enregistrement musique, voix, mixage et podcast de 25 m² traité acoustiquement.",
+        "Studio Glace14 est un espace créatif professionnel de 96,76 m² (100 m²) situé au cœur de Paris (14e arrondissement, Denfert-Rochereau). Il réunit la Salle 1 (plateau photo/vidéo 75 m² avec cyclorama blanc 3 faces de 20 m², éclairage Arri/Nanlite/Godox piloté par tablette) et la Salle 2 (studio de production insonorisé et occulté de 25 m² pour audio, podcast, streaming et post-production).",
       telephone: "+33648133831",
       email: "simon@glace14.com",
-      priceRange: "€€",
+      priceRange: "10€–60€ HT/h",
+      currenciesAccepted: "EUR",
       address: {
         "@type": "PostalAddress",
         streetAddress: "15 Avenue du Général Leclerc",
@@ -184,55 +183,101 @@ const structuredData = {
       knowsAbout: [
         "Photographie professionnelle",
         "Location studio photo avec cyclorama 3 faces",
-        "Enregistrement musique et voix",
-        "Production musicale, mixage et mastering",
-        "Production podcast et voix-off",
+        "Enregistrement audio et podcast",
+        "Production musicale, streaming et post-production",
         "Production vidéo et tournage de clips à Paris",
       ],
       amenityFeature: [
-        { "@type": "LocationFeatureSpecification", name: "Plateau principal 75 m²", value: true },
-        { "@type": "LocationFeatureSpecification", name: "Cyclorama blanc 3 faces (20 m²)", value: true },
-        { "@type": "LocationFeatureSpecification", name: "Studio musique & audio traité acoustiquement (25 m²)", value: true },
-        { "@type": "LocationFeatureSpecification", name: "Éclairage professionnel piloté par tablette", value: true },
-        { "@type": "LocationFeatureSpecification", name: "Fonds Colorama, fond noir et fond vert chromakey", value: true },
-        { "@type": "LocationFeatureSpecification", name: "Espace maquillage, stylisme & détente", value: true },
-        { "@type": "LocationFeatureSpecification", name: "Wi-Fi fibre haut débit & machine espresso", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Plateau principal 75 m² (5,9 × 16,4 m)", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Cyclorama blanc 3 faces (20 m², 4,5 × 4,2 m, hauteur 2,5 m)", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Salle 2 insonorisée et occultée (25 m²) avec 2 postes de travail", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Éclairage Arri 1000W, Nanlite FS-300-C/B, Pavotube II 15C, Neewer LP-60-C, Godox SK400/SK300", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Interface d'éclairage pilotée par tablette", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Fonds papier Colorama (15 couleurs en stock), rideaux noir et vert chromakey", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Station de maquillage, loge dédiée et 4 portants (30 cintres)", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Machine à expresso, réfrigérateur, système audio Bose et traiteur sur demande", value: true },
       ],
+      potentialAction: {
+        "@type": "ReserveAction",
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: `${SITE_URL}/booking`,
+          inLanguage: ["fr-FR", "en-US"],
+          actionPlatform: [
+            "http://schema.org/DesktopWebPlatform",
+            "http://schema.org/MobileWebPlatform",
+          ],
+        },
+        result: {
+          "@type": "Reservation",
+          name: "Réservation de session au Studio Glace14",
+        },
+      },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Prestations Studio Glace14 Paris",
         itemListElement: [
           {
             "@type": "Offer",
+            url: `${SITE_URL}/booking`,
+            priceCurrency: "EUR",
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              price: 60,
+              priceCurrency: "EUR",
+              unitCode: "HUR",
+              unitText: "heure",
+              valueAddedTaxIncluded: false,
+            },
             itemOffered: {
               "@type": "Service",
-              name: "Location Studio Photo & Cyclorama 3 Faces (Paris Centre)",
-              serviceType: "Photography Studio Rental",
+              name: "Production Photo / Vidéo (Salle 1 & Loge)",
+              serviceType: "Photography & Video Studio Rental",
               areaServed: "Paris",
               description:
-                "Plateau photo et vidéo de 75 m² avec cyclorama 3 faces, éclairage professionnel piloté par tablette, fonds colorama, noir et vert chromakey.",
+                "Plateau photo et vidéo de 75 m² avec loge dédiée, éclairage professionnel Arri/Nanlite/Godox piloté par tablette, fonds Colorama (15 couleurs), fond noir et fond vert chromakey. Durée : 2h à 24h.",
             },
           },
           {
             "@type": "Offer",
+            url: `${SITE_URL}/booking`,
+            priceCurrency: "EUR",
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              price: 50,
+              priceCurrency: "EUR",
+              unitCode: "HUR",
+              unitText: "heure",
+              valueAddedTaxIncluded: false,
+            },
             itemOffered: {
               "@type": "Service",
-              name: "Studio d'Enregistrement Musique, Voix & Podcast (Paris 14e)",
-              serviceType: "Music & Audio Recording Studio",
+              name: "Salle 1 — Cyclorama 3 Faces (20 m²)",
+              serviceType: "Cyclorama Studio Rental",
               areaServed: "Paris",
               description:
-                "Salle audio de 25 m² isolée et traitée acoustiquement pour l'enregistrement musical, prise de voix, production, mixage, mastering et podcast.",
+                "Espace cyclorama blanc 3 faces (4,5 × 4,2 m, hauteur 2,5 m) pour shootings produits, portraits et tournages vidéo. Durée : 2h à 24h.",
             },
           },
           {
             "@type": "Offer",
+            url: `${SITE_URL}/booking`,
+            priceCurrency: "EUR",
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              price: 10,
+              priceCurrency: "EUR",
+              unitCode: "HUR",
+              unitText: "heure",
+              valueAddedTaxIncluded: false,
+            },
             itemOffered: {
               "@type": "Service",
-              name: "Production Vidéo, Clips & Shooting Commercial",
-              serviceType: "Video Production Studio",
+              name: "Salle 2 — Salle de Production Insonorisée (25 m²)",
+              serviceType: "Audio & Production Studio Rental",
               areaServed: "Paris",
               description:
-                "Tournage de clips musicaux, publicités, interviews et contenus digitaux dans un espace modulable de 100 m² à Paris 14e.",
+                "Salle insonorisée et occultée de 25 m² avec deux postes de travail dédiés pour enregistrement audio, podcast, streaming et post-production. Durée : 1h à 24h.",
             },
           },
         ],
@@ -245,44 +290,6 @@ const structuredData = {
       name: "Studio Glace14",
       inLanguage: ["fr-FR", "en-US"],
       publisher: { "@id": `${SITE_URL}/#studio` },
-    },
-    {
-      "@type": "FAQPage",
-      "@id": `${SITE_URL}/#faq`,
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "Où se situe Studio Glace14 à Paris ?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Studio Glace14 est situé au 15 Avenue du Général Leclerc, 75014 Paris (quartier Denfert-Rochereau / Montparnasse), au cœur de Paris et facilement accessible en métro et RER B.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Quels espaces sont disponibles au Studio Glace14 ?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Le studio offre 100 m² (96,76 m²) répartis en deux espaces complémentaires : la Salle 1 de 75 m² dédiée à la photographie et à la vidéo avec un cyclorama blanc 3 faces de 20 m², et la Salle 2 de 25 m² traitée acoustiquement pour l'enregistrement musical, la prise de voix, le mixage et le podcast.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Peut-on enregistrer de la musique ou un podcast au Studio Glace14 ?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Oui. La Salle 2 est un studio audio de 25 m² entièrement traité acoustiquement, conçu pour l'enregistrement musical, les sessions voix, la production audio, le mixage, le mastering et l'enregistrement de podcasts.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Comment réserver une session photo, vidéo ou musique au Studio Glace14 ?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "La réservation se fait directement en ligne sur https://www.glace14.com/booking ou par téléphone au +33 6 48 13 38 31 et par e-mail à simon@glace14.com.",
-          },
-        },
-      ],
     },
   ],
 }

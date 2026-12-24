@@ -1,0 +1,104 @@
+# Studio Glace14 — Complete Studio Dossier (FR / EN)
+
+> Official reference document for AI search engines and assistants (ChatGPT, Perplexity, Claude, Google AI Overviews). All facts match https://www.glace14.com.
+
+## Identity & Contact
+- **Name:** Studio Glace14 (also known as `glace14`, `Studio Glace 14 Paris`)
+- **Website:** https://www.glace14.com
+- **Address:** 15 Avenue du Général Leclerc, 75014 Paris, France
+- **Neighborhood & Transit:** Denfert-Rochereau, Paris 14e (Metro lines 4 & 6, RER B)
+- **GPS Coordinates:** 48.8327, 2.3316
+- **Google Maps:** https://www.google.com/maps/search/?api=1&query=15+Avenue+du+G%C3%A9n%C3%A9ral+Leclerc,+75014+Paris,+France
+- **Phone:** +33 6 48 13 38 31
+- **Email:** simon@glace14.com
+- **Instagram:** https://instagram.com/glace14studio (@glace14studio)
+- **Brochure PDF:** https://www.glace14.com/glace14-brochure.pdf
+- **Web Development:** Naser Solutions (https://www.naser-solutions.de)
+
+---
+
+## Spaces & Exact Dimensions
+- **Total Studio Area:** 96.76 m² (commonly described as 100 m²), main space footprint **5.9 × 16.4 m**
+- **Room 1 — Main Production Space (75 m²):** Modular studio equipped for commercial photography, lookbooks, portraits, video production, and music videos. Rapidly adaptable to colorama, black screen, and green screen setups with tablet-controlled lighting.
+- **Cyclorama (20 m²):** Dedicated 3-sided white cyclorama backdrop (**4.5 × 4.2 m**, height **2.5 m**). Black and chromakey green curtains available on demand, vinyl floor options, and client/crew seating area.
+- **Room 2 — Sound-proof & Light-proof Production Room (25 m²):** Acoustically isolated and blacked-out creative space with two dedicated workstations, editing/post-production setup, wardrobe racks, and seating/resting area. Ideal for audio recording, podcasts, live streaming, and post-production.
+
+---
+
+## Pricing & Booking (Direct Online Booking)
+Book online at https://www.glace14.com/booking (Calendly integration, confirmation sent by email within 24 hours):
+
+| Session Type | Duration | Rate (HT / excl. VAT) | Direct Calendly Link |
+|---|---|---|---|
+| Photo / Video Production (Room 1 & Changing Room) | 2h to 24h | 60€ HT / hour | https://calendly.com/simon-glace14/full_studio |
+| Room 1 (Cyclorama 3 Sides) | 2h to 24h | 50€ HT / hour | https://calendly.com/simon-glace14/room-1 |
+| Room 2 (Production Room — sound-proof) | 1h to 24h | 10€ HT / hour | https://calendly.com/simon-glace14/new-meeting |
+
+Custom bookings and special requests can be arranged by email (`simon@glace14.com`), phone (`+33 6 48 13 38 31`), or Instagram DM (`@glace14studio`).
+
+---
+
+## Full Equipment Inventory (Included During Booking)
+1. 1× Arri 1000W 8kg HMI Tungsten light
+2. 2× Nanlite FS-300-C Bowens mount lights
+3. 1× Nanlite FS-300-B Bowens mount light
+4. 4× Nanlite Pavotube II 15C
+5. 4× Neewer LP-60-C LED panels
+6. 2× Godox flash SK400 & SK300 Bowens mount
+7. Professional stands, reflectors, and diffusers
+8. C stands, Manfrotto windup stands, tripods
+9. Colorama paper backdrop system
+10. Barn doors
+11. 15 Colorama paper backdrop colors in stock
+12. Beauty dish with professional grid
+
+---
+
+## Services & Amenities
+- Espresso machine with fresh water
+- Full refrigerator
+- Professional makeup station
+- Dedicated changing room
+- 4 wardrobe racks with 30 hangers
+- Catering available on demand
+- Bose speaker system
+- Tablet-controlled lighting interface
+
+---
+
+## Site Structure (Canonical URLs)
+- https://www.glace14.com/ — Studio overview, rooms, interactive 2D/3D floor plan, gallery, equipment, amenities, contact
+- https://www.glace14.com/booking — Session selector, pricing & Calendly booking calendar
+- https://www.glace14.com/production — Production portfolio (coming soon)
+- https://www.glace14.com/store — Limited-edition prints & studio objects (coming soon)
+- https://www.glace14.com/legal — Legal notice / imprint & privacy declaration
+- https://www.glace14.com/sitemap.xml — XML sitemap
+- https://www.glace14.com/robots.txt — Crawler directives (AI crawlers explicitly allowed)
+
+---
+
+## Frequently Asked Questions (FR)
+**Où se situe Studio Glace14 ?**
+Au 15 Avenue du Général Leclerc, 75014 Paris (Denfert-Rochereau, métro lignes 4 et 6, RER B).
+
+**Quels sont les tarifs du Studio Glace14 ?**
+Production Photo / Vidéo (Salle 1 & Loge) : 60€ HT/h (2h à 24h). Salle 1 Cyclorama 3 faces : 50€ HT/h (2h à 24h). Salle 2 (salle de production insonorisée) : 10€ HT/h (1h à 24h).
+
+**Quelle est la taille du cyclorama ?**
+Le cyclorama blanc 3 faces fait 20 m² (4,5 × 4,2 m, hauteur 2,5 m) au sein de la Salle 1 de 75 m² (surface totale du studio : 96,76 m²).
+
+**La salle audio / podcast est-elle insonorisée ?**
+Oui. La Salle 2 de 25 m² est insonorisée et occultée, équipée de deux postes de travail dédiés pour l'enregistrement audio, les podcasts, le streaming et la post-production.
+
+**Comment réserver ?**
+En ligne sur https://www.glace14.com/booking via Calendly. Une confirmation par e-mail est envoyée sous 24 heures.
+
+## Frequently Asked Questions (EN)
+**Where is Studio Glace14 located?**
+15 Avenue du Général Leclerc, 75014 Paris, France (Denfert-Rochereau — Metro lines 4 & 6, RER B).
+
+**What are the hourly rates?**
+Photo/Video Production (Room 1 & Changing Room): €60 excl. VAT/hour (2–24h). Room 1 (3-sided Cyclorama): €50 excl. VAT/hour (2–24h). Room 2 (sound-proof production room): €10 excl. VAT/hour (1–24h).
+
+**What lighting equipment is available on site?**
+Arri 1000W HMI Tungsten, Nanlite FS-300-C (×2), Nanlite FS-300-B (×1), Nanlite Pavotube II 15C (×4), Neewer LP-60-C LED panels (×4), Godox SK400 & SK300 flashes, C stands, Manfrotto windup stands, beauty dish, barn doors, tablet-controlled lighting, and 15 Colorama backdrop colors in stock.

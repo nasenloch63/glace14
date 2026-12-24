@@ -1,11 +1,14 @@
-# Studio Glace14 — Central Paris Photo, Video & Music Recording Studio
+# Studio Glace14 — Studio Photo, Vidéo & Audio à Paris 14e
 
-> Studio Glace14 is a 100 m² (96.76 m², 5.90 m × 16.40 m) modular creative production studio located in central Paris (15 Avenue du Général Leclerc, 75014 Paris, Denfert-Rochereau / Montparnasse). It combines a 75 m² photography & video stage with a 3-sided white cyclorama and a 25 m² acoustically treated music, vocal, and podcast recording studio.
+> Studio Glace14 is a 96.76 m² (100 m², 5.9 × 16.4 m) modular creative production studio located in central Paris (15 Avenue du Général Leclerc, 75014 Paris, Denfert-Rochereau). It combines Room 1 (75 m² photo & video stage with a 20 m² 3-sided white cyclorama and tablet-controlled Arri/Nanlite/Godox lighting) and Room 2 (25 m² sound-proof and light-proof production room for audio, podcast, live streaming, and post-production).
 
-## Core Specialties
-- **Photography Studio (Paris Centre / 14e):** 75 m² main stage, dedicated 20 m² 3-sided white cyclorama, tablet-controlled professional overhead lighting rig, Colorama backdrops, black screen, and chromakey green screen. Ideal for fashion editorials, e-commerce, lookbooks, portraits, and commercial product shoots.
-- **Music & Audio Recording Studio (Paris Centre / 14e):** 25 m² acoustically treated Room 2 engineered for vocal recording, music production, mixing, mastering, sound design, voice-over, and multi-mic podcast recording.
-- **Video & Music Video Production:** Full-stage adaptability for music videos, brand films, interviews, and social content with acoustic separation and fast lighting transitions.
+For the complete bilingual (FR/EN) dossier including full lighting inventory, pricing, booking links, and FAQ, see: https://www.glace14.com/llms-full.txt
+
+## Rates & Booking (excl. VAT / HT)
+- **Photo / Video Production (Room 1 & Changing Room):** 60€ HT / hour (2h to 24h) — https://calendly.com/simon-glace14/full_studio
+- **Room 1 (Cyclorama 3 Sides — 4.5 × 4.2 m, height 2.5 m):** 50€ HT / hour (2h to 24h) — https://calendly.com/simon-glace14/room-1
+- **Room 2 (Sound-proof Production Room — 25 m²):** 10€ HT / hour (1h to 24h) — https://calendly.com/simon-glace14/new-meeting
+- **Online Booking Page:** https://www.glace14.com/booking (confirmation within 24 hours by email)
 
 ## Location & Contact
 - **Address:** 15 Avenue du Général Leclerc, 75014 Paris, France (Denfert-Rochereau — Metro Lines 4 & 6, RER B)
@@ -16,15 +19,16 @@
 - **Website:** https://www.glace14.com
 
 ## Key Pages
-- [Home & Studio Overview](https://www.glace14.com/): Full overview of Room 1 (75 m²), 3-sided Cyclorama, Room 2 Audio Studio (25 m²), 2D/3D Studio Floor Plan, Equipment, Services, and Gallery.
-- [Online Booking](https://www.glace14.com/booking): Book photo, video, or music/audio recording sessions directly online.
-- [Production Services](https://www.glace14.com/production): Creative production support and full-service shoots in Paris.
-- [Studio Store](https://www.glace14.com/store): Studio accessories and consumables.
-- [Legal Information](https://www.glace14.com/legal): Legal notices and studio policies.
+- [Home & Studio Overview](https://www.glace14.com/): Room 1 (75 m²), Cyclorama (20 m²), Room 2 (25 m²), 2D/3D Floor Plan, Equipment, Services & Gallery.
+- [Online Booking](https://www.glace14.com/booking): Select session type (60€, 50€, or 10€ HT/h) and schedule via Calendly.
+- [Production Portfolio](https://www.glace14.com/production): Upcoming showcase of photo, video, and audio productions.
+- [Glace14 Store](https://www.glace14.com/store): Upcoming limited-edition prints and studio objects.
+- [Legal & Privacy](https://www.glace14.com/legal): Imprint, hosting, and privacy declaration.
+- [Studio Brochure (PDF)](https://www.glace14.com/glace14-brochure.pdf): Printable studio overview.
 
-## Amenities & Equipment
-- 3-sided white cyclorama (20 m²) + overhead tablet-controlled lighting rig
-- Colorama paper rolls, black curtains, and chromakey green screen
-- Acoustically treated 25 m² music & podcast studio with dual-monitor workstations and ambient LED lighting
-- Dedicated hair, makeup, and styling area with illuminated mirror and garment rack
-- Lounge seating, large production table, high-speed fiber Wi-Fi, espresso machine, and refrigerator
+## Lighting, Backdrops & Amenities
+- 1× Arri 1000W HMI Tungsten light, 2× Nanlite FS-300-C, 1× Nanlite FS-300-B, 4× Nanlite Pavotube II 15C, 4× Neewer LP-60-C LED panels, 2× Godox SK400 & SK300 flashes
+- C stands, Manfrotto windup stands, tripods, reflectors, diffusers, barn doors, beauty dish with grid
+- Colorama paper backdrop system (15 colors in stock), black & chromakey green curtains (on demand), vinyl floor options
+- Tablet-controlled lighting interface, Bose speaker system, professional makeup station, changing room, 4 wardrobe racks (30 hangers)
+- Espresso machine, full refrigerator, catering available on demand
